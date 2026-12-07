@@ -145,6 +145,10 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- blog-auto:inicio -->
+
+  <!-- blog-auto:fim -->
+
   <!-- Páginas Institucionais -->
   <url>
     <loc>https://acelerago.com.br/politica-de-privacidade</loc>
