@@ -222,6 +222,51 @@
     </div>
   </section>
 
+  <!-- FAQ (mesmas perguntas do schema FAQPage) -->
+  <section id="faq" aria-labelledby="faq-aut-title">
+    <div class="container">
+      <div class="faq-wrap">
+        <div class="faq-sidebar fade-in">
+          <span class="label">Dúvidas frequentes</span>
+          <h2 id="faq-aut-title">Perguntas sobre gestão de autoridade para médicas</h2>
+          <p>Respostas diretas para as dúvidas mais comuns de ginecologistas e obstetras antes de contratar o serviço.</p>
+          <a href="#" class="btn-ghost wa-trigger" onclick="openWAModal(event)">
+            &#128172; Fazer outra pergunta
+          </a>
+        </div>
+        <div class="faq-list" role="list">
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-aut1">
+              Quanto conteúdo é produzido por mês na gestão de autoridade?
+              <span class="faq-icon" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="faq-answer" id="faq-aut1" role="region" hidden>
+              <p>O volume varia de acordo com o plano contratado, mas a estratégia prioriza qualidade sobre quantidade. Uma ginecologista que posta dois conteúdos bem produzidos por semana, com mensagem clara e estratégica, tem resultados muito melhores do que quem posta todo dia conteúdo genérico. A consistência e o posicionamento são mais importantes do que a frequência.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-aut2">
+              A médica precisa aprovar o conteúdo antes de ser publicado?
+              <span class="faq-icon" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="faq-answer" id="faq-aut2" role="region" hidden>
+              <p>Sim. Todo conteúdo passa por aprovação da médica antes de ser publicado. Além disso, toda publicação é revisada sob as normas do CFM para garantir que nenhuma regra de publicidade médica seja infringida. A médica tem controle total sobre o que é comunicado em seu nome.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-aut3">
+              A gestão de autoridade inclui Instagram, YouTube e outras redes?
+              <span class="faq-icon" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="faq-answer" id="faq-aut3" role="region" hidden>
+              <p>A gestão de autoridade é adaptada às redes mais relevantes para cada perfil de clínica. Para a maioria das ginecologistas, o Instagram é a rede prioritária. YouTube e TikTok podem ser incluídos dependendo da estratégia e dos objetivos de cada médica.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA FINAL -->
   <section id="cta-final">
     <div class="container">
@@ -366,6 +411,16 @@
       const msg = encodeURIComponent('Olá! Me chamo ' + nome + '. Sou especialista em ' + especialidade + '. Meu telefone é ' + telefone + '. Quero saber mais sobre a AceleraGO. (' + getLeadSource('site_acelerago') + ').');
       window.open('https://wa.me/5511934619564?text=' + msg, '_blank', 'noopener,noreferrer');
       closeWAModal(); waForm.reset();
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const aberto = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(aberto));
+        btn.nextElementSibling.hidden = !aberto;
+      });
     });
   </script>
 </body>

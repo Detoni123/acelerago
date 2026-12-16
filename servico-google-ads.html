@@ -36,7 +36,7 @@
       {
         "@type": "Service",
         "name": "Google Ads Especializado para Clínicas de Ginecologia",
-        "description": "Gestão de campanhas de Google Ads exclusiva para clínicas de ginecologia, obstetrícia e reprodução humana. Todas as campanhas são revisadas sob as normas da Resolução CFM 1.974/2011 antes de serem publicadas.",
+        "description": "Gestão de campanhas de Google Ads exclusiva para clínicas de ginecologia, obstetrícia e reprodução humana. Todas as campanhas são revisadas sob as normas da Resolução CFM 2.336/2023 antes de serem publicadas.",
         "provider": {
           "@type": "Organization",
           "name": "AceleraGO",
@@ -58,7 +58,7 @@
             "name": "O Google Ads para clínicas médicas respeita as normas do CFM?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sim. Toda campanha gerenciada pela AceleraGO passa por revisão completa com base na Resolução CFM 1.974/2011 antes de ir ao ar. Nenhum anúncio, palavra-chave ou landing page é ativado sem garantia de conformidade. Isso protege a médica de advertências e processos disciplinares."
+              "text": "Sim. Toda campanha gerenciada pela AceleraGO passa por revisão completa com base na Resolução CFM 2.336/2023 antes de ir ao ar. Nenhum anúncio, palavra-chave ou landing page é ativado sem garantia de conformidade. Isso protege a médica de advertências e processos disciplinares."
             }
           },
           {
@@ -221,6 +221,51 @@
           <div class="service-step-num">04</div>
           <h3>Otimização</h3>
           <p>Ajustamos lances, palavras e criativos toda semana com base nos dados reais. Sem achismo, só dados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (mesmas perguntas do schema FAQPage) -->
+  <section id="faq" aria-labelledby="faq-ads-title">
+    <div class="container">
+      <div class="faq-wrap">
+        <div class="faq-sidebar fade-in">
+          <span class="label">Dúvidas frequentes</span>
+          <h2 id="faq-ads-title">Perguntas sobre Google Ads para clínicas de ginecologia</h2>
+          <p>Respostas diretas para as dúvidas mais comuns de ginecologistas e obstetras antes de contratar o serviço.</p>
+          <a href="#" class="btn-ghost wa-trigger" onclick="openWAModal(event)">
+            &#128172; Fazer outra pergunta
+          </a>
+        </div>
+        <div class="faq-list" role="list">
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-ads1">
+              O Google Ads para clínicas médicas respeita as normas do CFM?
+              <span class="faq-icon" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="faq-answer" id="faq-ads1" role="region" hidden>
+              <p>Sim. Toda campanha gerenciada pela AceleraGO passa por revisão completa com base na Resolução CFM 2.336/2023 antes de ir ao ar. Nenhum anúncio, palavra-chave ou landing page é ativado sem garantia de conformidade. Isso protege a médica de advertências e processos disciplinares.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-ads2">
+              Qual o investimento mínimo recomendado para Google Ads em clínicas de ginecologia?
+              <span class="faq-icon" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="faq-answer" id="faq-ads2" role="region" hidden>
+              <p>Campanhas abaixo de R$ 1.500 por mês dificilmente geram volume suficiente de dados para otimização. O investimento ideal varia conforme a cidade, a concorrência local e as especialidades da clínica. O retorno costuma ser rápido: se uma consulta gera R$ 350 de receita e o custo de aquisição via Google Ads é de R$ 80, o investimento se paga em poucas semanas.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-ads3">
+              Em quanto tempo o Google Ads começa a gerar pacientes para a clínica?
+              <span class="faq-icon" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="faq-answer" id="faq-ads3" role="region" hidden>
+              <p>Com uma campanha bem estruturada, é possível receber os primeiros contatos em 48 a 72 horas após a ativação. O volume e a qualidade das conversões crescem ao longo das primeiras 4 a 8 semanas, conforme o algoritmo aprende o perfil da paciente ideal para a clínica.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -403,6 +448,16 @@
       const msg = encodeURIComponent('Olá! Me chamo ' + nome + '. Sou especialista em ' + especialidade + '. Meu telefone é ' + telefone + '. Quero saber mais sobre a AceleraGO. (' + getLeadSource('site_acelerago') + ').');
       window.open('https://wa.me/5511934619564?text=' + msg, '_blank', 'noopener,noreferrer');
       closeWAModal(); waForm.reset();
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const aberto = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(aberto));
+        btn.nextElementSibling.hidden = !aberto;
+      });
     });
   </script>
 </body>

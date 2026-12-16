@@ -222,6 +222,51 @@
     </div>
   </section>
 
+  <!-- FAQ (mesmas perguntas do schema FAQPage) -->
+  <section id="faq" aria-labelledby="faq-crm-title">
+    <div class="container">
+      <div class="faq-wrap">
+        <div class="faq-sidebar fade-in">
+          <span class="label">Dúvidas frequentes</span>
+          <h2 id="faq-crm-title">Perguntas sobre CRM para clínicas de ginecologia</h2>
+          <p>Respostas diretas para as dúvidas mais comuns de ginecologistas e obstetras antes de contratar o serviço.</p>
+          <a href="#" class="btn-ghost wa-trigger" onclick="openWAModal(event)">
+            &#128172; Fazer outra pergunta
+          </a>
+        </div>
+        <div class="faq-list" role="list">
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-crm1">
+              Qual plataforma de CRM a AceleraGO utiliza para clínicas médicas?
+              <span class="faq-icon" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="faq-answer" id="faq-crm1" role="region" hidden>
+              <p>A AceleraGO trabalha com as principais plataformas de CRM do mercado, selecionando a mais adequada ao perfil e ao volume de atendimento de cada clínica. O foco é sempre na facilidade de uso para a equipe da clínica e na capacidade de integração com WhatsApp e outros canais de comunicação.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-crm2">
+              O CRM para clínicas funciona com WhatsApp?
+              <span class="faq-icon" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="faq-answer" id="faq-crm2" role="region" hidden>
+              <p>Sim. O WhatsApp é o principal canal de atendimento das clínicas médicas no Brasil, e toda a estrutura de CRM da AceleraGO é configurada com integração ao WhatsApp. Isso inclui respostas automatizadas iniciais, organização das conversas por estágio do funil e alertas para a equipe de atendimento.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-crm3">
+              Por que responder rápido ao lead é tão importante para clínicas médicas?
+              <span class="faq-icon" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="faq-answer" id="faq-crm3" role="region" hidden>
+              <p>Leads respondidos em até 5 minutos têm taxas de conversão até 9 vezes maiores do que os respondidos após uma hora. No mercado médico, a paciente que não recebe resposta rápida simplesmente liga para a próxima clínica da lista. O CRM garante que nenhum contato fique sem resposta no tempo certo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA FINAL -->
   <section id="cta-final">
     <div class="container">
@@ -362,6 +407,16 @@
       const msg = encodeURIComponent('Olá! Me chamo ' + nome + '. Sou especialista em ' + especialidade + '. Meu telefone é ' + telefone + '. Quero saber mais sobre a AceleraGO. (' + getLeadSource('site_acelerago') + ').');
       window.open('https://wa.me/5511934619564?text=' + msg, '_blank', 'noopener,noreferrer');
       closeWAModal(); waForm.reset();
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const aberto = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(aberto));
+        btn.nextElementSibling.hidden = !aberto;
+      });
     });
   </script>
 </body>

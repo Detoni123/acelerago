@@ -226,6 +226,51 @@
     </div>
   </section>
 
+  <!-- FAQ (mesmas perguntas do schema FAQPage) -->
+  <section id="faq" aria-labelledby="faq-pos-title">
+    <div class="container">
+      <div class="faq-wrap">
+        <div class="faq-sidebar fade-in">
+          <span class="label">Dúvidas frequentes</span>
+          <h2 id="faq-pos-title">Perguntas sobre posicionamento estratégico para clínicas</h2>
+          <p>Respostas diretas para as dúvidas mais comuns de ginecologistas e obstetras antes de contratar o serviço.</p>
+          <a href="#" class="btn-ghost wa-trigger" onclick="openWAModal(event)">
+            &#128172; Fazer outra pergunta
+          </a>
+        </div>
+        <div class="faq-list" role="list">
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-pos1">
+              O que está incluído no posicionamento estratégico da AceleraGO?
+              <span class="faq-icon" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="faq-answer" id="faq-pos1" role="region" hidden>
+              <p>O posicionamento estratégico inclui diagnóstico digital da clínica, definição de nicho e público-alvo, estratégia de marca, otimização SEO do site, presença nas redes sociais e construção de autoridade online. Tudo desenvolvido exclusivamente para o contexto de ginecologia, obstetrícia e reprodução humana.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-pos2">
+              Quanto tempo leva para a clínica aparecer no Google com posicionamento orgânico?
+              <span class="faq-icon" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="faq-answer" id="faq-pos2" role="region" hidden>
+              <p>O posicionamento orgânico (SEO) leva em média de 3 a 6 meses para consolidar resultados consistentes no Google. Esse prazo varia de acordo com a concorrência local, a idade do domínio e a frequência de publicação de conteúdo. Para resultados imediatos em paralelo, recomendamos combinar com Google Ads.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-pos3">
+              A AceleraGO atende clínicas de qualquer especialidade médica?
+              <span class="faq-icon" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="faq-answer" id="faq-pos3" role="region" hidden>
+              <p>Não. A AceleraGO atende exclusivamente clínicas e profissionais da área de saúde da mulher: ginecologistas, obstetras e especialistas em reprodução humana. Esse foco exclusivo permite estratégias mais precisas e resultados mais rápidos do que agências generalistas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA FINAL -->
   <section id="cta-final">
     <div class="container">
@@ -457,6 +502,16 @@
       const msg = encodeURIComponent('Olá! Me chamo ' + nome + '. Sou especialista em ' + especialidade + '. Meu telefone é ' + telefone + '. Quero saber mais sobre a AceleraGO. (' + getLeadSource('site_acelerago') + ').');
       window.open('https://wa.me/5511934619564?text=' + msg, '_blank', 'noopener,noreferrer');
       closeWAModal(); waForm.reset();
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const aberto = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(aberto));
+        btn.nextElementSibling.hidden = !aberto;
+      });
     });
   </script>
 </body>

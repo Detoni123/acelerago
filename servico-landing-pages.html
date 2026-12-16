@@ -58,7 +58,7 @@
             "name": "Uma landing page substitui o site da clínica?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Não necessariamente. Uma landing page tem um objetivo específico  -  converter uma visita em agendamento  -  e funciona melhor para campanhas de Google Ads ou ações pontuais. O site institucional serve para credibilidade geral e SEO de longo prazo. Muitas clínicas usam os dois: o site para presença e a landing page para conversão das campanhas pagas."
+              "text": "Não necessariamente. Uma landing page tem um objetivo específico (converter uma visita em agendamento) e funciona melhor para campanhas de Google Ads ou ações pontuais. O site institucional serve para credibilidade geral e SEO de longo prazo. Muitas clínicas usam os dois: o site para presença e a landing page para conversão das campanhas pagas."
             }
           },
           {
@@ -74,7 +74,7 @@
             "name": "A landing page é otimizada para funcionar com Google Ads?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sim. As landing pages da AceleraGO são desenvolvidas em conjunto com a estratégia de Google Ads. A mensagem da página é alinhada ao anúncio, o tempo de carregamento é otimizado para mobile e há uma única chamada para ação clara  -  geralmente um formulário de agendamento ou botão de WhatsApp. Isso aumenta significativamente a taxa de conversão das campanhas pagas."
+              "text": "Sim. As landing pages da AceleraGO são desenvolvidas em conjunto com a estratégia de Google Ads. A mensagem da página é alinhada ao anúncio, o tempo de carregamento é otimizado para mobile e há uma única chamada para ação clara: geralmente um formulário de agendamento ou botão de WhatsApp. Isso aumenta significativamente a taxa de conversão das campanhas pagas."
             }
           }
         ]
@@ -222,6 +222,51 @@
     </div>
   </section>
 
+  <!-- FAQ (mesmas perguntas do schema FAQPage) -->
+  <section id="faq" aria-labelledby="faq-lp-title">
+    <div class="container">
+      <div class="faq-wrap">
+        <div class="faq-sidebar fade-in">
+          <span class="label">Dúvidas frequentes</span>
+          <h2 id="faq-lp-title">Perguntas sobre landing pages para clínicas</h2>
+          <p>Respostas diretas para as dúvidas mais comuns de ginecologistas e obstetras antes de contratar o serviço.</p>
+          <a href="#" class="btn-ghost wa-trigger" onclick="openWAModal(event)">
+            &#128172; Fazer outra pergunta
+          </a>
+        </div>
+        <div class="faq-list" role="list">
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-lp1">
+              Uma landing page substitui o site da clínica?
+              <span class="faq-icon" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="faq-answer" id="faq-lp1" role="region" hidden>
+              <p>Não necessariamente. Uma landing page tem um objetivo específico (converter uma visita em agendamento) e funciona melhor para campanhas de Google Ads ou ações pontuais. O site institucional serve para credibilidade geral e SEO de longo prazo. Muitas clínicas usam os dois: o site para presença e a landing page para conversão das campanhas pagas.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-lp2">
+              Em quanto tempo a landing page fica pronta?
+              <span class="faq-icon" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="faq-answer" id="faq-lp2" role="region" hidden>
+              <p>O prazo médio de entrega é de 7 a 14 dias úteis, desde a coleta de informações sobre a clínica até a página no ar. Isso inclui estratégia, criação de conteúdo, design, desenvolvimento e revisão com a médica.</p>
+            </div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-lp3">
+              A landing page é otimizada para funcionar com Google Ads?
+              <span class="faq-icon" aria-hidden="true">&#8964;</span>
+            </button>
+            <div class="faq-answer" id="faq-lp3" role="region" hidden>
+              <p>Sim. As landing pages da AceleraGO são desenvolvidas em conjunto com a estratégia de Google Ads. A mensagem da página é alinhada ao anúncio, o tempo de carregamento é otimizado para mobile e há uma única chamada para ação clara: geralmente um formulário de agendamento ou botão de WhatsApp. Isso aumenta significativamente a taxa de conversão das campanhas pagas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA FINAL -->
   <section id="cta-final">
     <div class="container">
@@ -362,6 +407,16 @@
       const msg = encodeURIComponent('Olá! Me chamo ' + nome + '. Sou especialista em ' + especialidade + '. Meu telefone é ' + telefone + '. Quero saber mais sobre a AceleraGO. (' + getLeadSource('site_acelerago') + ').');
       window.open('https://wa.me/5511934619564?text=' + msg, '_blank', 'noopener,noreferrer');
       closeWAModal(); waForm.reset();
+    });
+  </script>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const aberto = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(aberto));
+        btn.nextElementSibling.hidden = !aberto;
+      });
     });
   </script>
 </body>
